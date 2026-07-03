@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --font-display: 'Fraunces', serif; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+body { @apply bg-cream text-ink font-body antialiased; }
+.dark body { @apply bg-forest-deep text-cream/90; }
+
+:focus-visible { outline: 3px solid #6FB3C9; outline-offset: 2px; border-radius: 4px; }
+
+.font-display { font-family: var(--font-display); }
+
+.glass {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.dark .glass { background: rgba(21,42,30,0.6); }
+
+.card { @apply bg-white dark:bg-forest-soft/40 rounded-xl2 shadow-soft transition-all duration-300; }
+.card-lift:hover { @apply shadow-lift -translate-y-1; }
+
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium transition-all duration-200; }
+.btn-primary { @apply bg-amber text-white hover:bg-amber-deep hover:shadow-lift active:scale-95; }
+.btn-ghost { @apply border border-forest/20 dark:border-cream/25 hover:bg-forest hover:text-white dark:hover:bg-cream dark:hover:text-forest-deep; }
